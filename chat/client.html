@@ -6,21 +6,43 @@
   </head>
   <body>
     <h2>Chat Room</h2>
+    <span>Username: </span
+    ><input
+      type="text"
+      id="u"
+      value="Waiting for the server..."
+      readonly
+    /><br />
     <textarea id="c" cols="50" rows="15" readonly></textarea><br />
-    <input type="text" id="m" placeholder="Type message..." />
-    <button onclick="send()">Send</button>
+    <form>
+      <input type="text" id="m" placeholder="Type message..." />
+      <button onclick="send(); return false">Send</button>
+    </form>
 
     <script>
       const c = document.getElementById("c");
       const m = document.getElementById("m");
+      const u = document.getElementById("u");
       const ws = new WebSocket("ws://localhost:65432");
 
-      ws.onmessage = (e) => (c.value += e.data + "\n");
+      ws.onmessage = (e) => {
+        const message = JSON.parse(e.data.trim());
+        if (message.type === "username") {
+          u.value = message.data;
+          c.value += `*** Connected as ${u.value} ***\n`;
+        } else if (message.type === "chat" && message.sender && message.data) {
+          c.value += `${message.sender}: ${message.data}\n`;
+        } else {
+          c.value += `<Server>: ${message.data}`;
+        }
+      };
 
       function send() {
-        const txt = m.value;
-        ws.send(txt);
-        c.value += "<You>: " + txt + "\n";
+        const msgObj = {
+          content: m.value,
+        };
+        ws.send(JSON.stringify(msgObj));
+        c.value += "<You>: " + m.value + "\n";
         m.value = "";
       }
     </script>
