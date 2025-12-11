@@ -64,7 +64,7 @@ Below are the objectives for this journal that hopefully anyone reading this jou
 == Debug Common Pitfalls
 - Learn how to handle connection drops, timeouts, and port conflicts.
 - Understand buffer sizes and packet fragmentation.
-- Experiment with Wireshark to inspect raw network traffic.
+// - Experiment with Wireshark to inspect raw network traffic.
 
 #set heading(numbering: "Entry 1.1:")
 
@@ -340,7 +340,7 @@ The listing in the appendix -- @app:chat-client, as well as the server code -- @
 It makes use of the *WebSocket API* to send and receive from sockets.
 This was my first time seeing and using a different protocol prefix (`ws://`).
 This protocol prefix signified that the client was connecting to a web socket with host address of `localhost` and port number `65432` in this case.
-The client parses the message as a JSON object and sends it to the server with `ws.send()`.
+The client parses the message into a JSON string from an object and sends it to the server with `ws.send()`.
 
 #figure(
   caption: "Chat Client 1",
@@ -356,7 +356,9 @@ Looking at the server code -- @app:chat-server, it uses the `asyncio` module thi
 In fact, the `asyncio` module is built on top of the `selectors` module, but with higher-level functions wrapped around it.
 Both use the same concept of single-thread event looping, but `asyncio` is a more optimized higher-level module.
 @tab:async_vs_selectors shows a comparison of the two modules.
+Overall, `asyncio` proves to be a better option for being an optimized abstraction of the `selectors` module.
 Asynchronous ideas from other programming languages are utilized in this code.
+The server unpacks the JSON string into an object and broadcasts the message to the other clients.
 
 #figure(
   placement: auto,
@@ -398,6 +400,19 @@ Asynchronous ideas from other programming languages are utilized in this code.
     ),
   )
 )<tab:async_vs_selectors>
+
+#figure(
+  caption: "Chat Application Flowchart",
+  image("chat_diagram.png")
+)<fig:chat-flow>
+
+@fig:chat-flow shows the flow and the functions of the client and server in the application.
+The server has simple instructions really.
+It's similar to the echo, instead it echoes the message to everyone else.
+
+I would argue that writing a socket-broadcasting program with `asyncio` is way easier than manually managing states with `selectors`.
+Writing in higher levels is always more convenient when you're trying to achieve a concept.
+Whereas writing in lower levels is suggested when you've achieved that concept and have to engineer it to be better and more performant.
 
 // APPENDIX ----------------------------------------------
 
