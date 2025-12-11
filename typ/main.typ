@@ -10,6 +10,7 @@
 )
 #set text(size: 12pt)
 #show link: underline
+#show figure.where(kind: table): set par(justify: false)
 
 #place(
   top,
@@ -344,11 +345,59 @@ The client parses the message as a JSON object and sends it to the server with `
 #figure(
   caption: "Chat Client 1",
   image("chat-demo1.png"),
-)<img:>
+)<fig:chat1>
 #figure(
   caption: "Chat Client 2",
-  image("chat-demo1.png"),
-)
+  image("chat-demo2.png"),
+)<fig:chat2>
+
+@fig:chat1 and @fig:chat2 shows the chat client in action.
+Looking at the server code -- @app:chat-server, it uses the `asyncio` module this time instead of `selectors`.
+In fact, the `asyncio` module is built on top of the `selectors` module, but with higher-level functions wrapped around it.
+Both use the same concept of single-thread event looping, but `asyncio` is a more optimized higher-level module.
+@tab:async_vs_selectors shows a comparison of the two modules.
+Asynchronous ideas from other programming languages are utilized in this code.
+
+#figure(
+  placement: auto,
+  scope: "parent",
+  caption: [Comparison between `asyncio` and `selectors`],
+  table(
+    columns: (auto, 1fr,1fr),
+    align: (left + horizon, center+horizon, center+horizon),
+    inset: (y:10pt),
+    table.header(
+      align(center)[Factor],
+      [`asyncio`],
+      [`selectors`]
+    ),
+    ..(
+      [Core Concept],
+      [*Cooperative Multitasking*. Uses a single thread with an event loop],
+      [*Non-Blocking I/O*. Low-level tool for watching sockets/files]
+    ),
+    ..(
+      [I/O Bound?],
+      [Excellent (tasks cooperate by yielding control)],
+      [Foundation for `asyncio`; typically wrapped by higher-level tools]
+    ),
+    ..(
+      [Overhead / Resource],
+      [*Very Low* (Switching is lightweight function calls)],
+      [*Low* (Operates directly on file descriptors)]
+    ),
+    ..(
+      [Scalability],
+      [*Highly Scalable* (Easily handle thousands of connections)],
+      [*Highly Scalable* (Core mechanism for high-conn servers)]
+    ),
+    ..(
+      [Best used for],
+      [High-performance network servers, API calls, Web scraping],
+      [Building custom event loops or highly specialized I/O applications]
+    ),
+  )
+)<tab:async_vs_selectors>
 
 // APPENDIX ----------------------------------------------
 
