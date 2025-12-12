@@ -61,12 +61,17 @@ Below are the objectives for this journal that hopefully anyone reading this jou
 - Experiment with UDP-based protocols (like DNS or game networking).
 - Explore WebSockets for browser-based real-time communication.
 
-== Debug Common Pitfalls
-- Learn how to handle connection drops, timeouts, and port conflicts.
-- Understand buffer sizes and packet fragmentation.
-// - Experiment with Wireshark to inspect raw network traffic.
+#colbreak()
 
-#set heading(numbering: "Entry 1.1:")
+#set heading(numbering: (..nums) => {
+  let vals = nums.pos()
+
+  if vals.len() == 1 {
+    "Entry " + numbering("1", vals.first()) + ":"
+  } else {
+    numbering(sym.section + " 1.1.1", ..vals)
+  }
+})
 
 #outline(indent: 1.5em)
 
@@ -330,7 +335,9 @@ Multi-threading is an easier approach to implement, it opens the door to paralle
 Despite the selectors approach being more difficult to implement and wrap your mind around, it really gives you an insight into the differences of the two approaches, in terms of performance, scalability, complexity, and etc.
 It's a good learning experience.
 
-= Chat with Web Sockets
+= Some Real World Use Cases
+
+== Chat with Web Sockets
 
 It's time to try a different method of connecting sockets -- *web sockets*.
 In this one, we'll try writing a chat server and client with web sockets.
@@ -414,6 +421,38 @@ I would argue that writing a socket-broadcasting program with `asyncio` is way e
 Writing in higher levels is always more convenient when you're trying to achieve a concept.
 Whereas writing in lower levels is suggested when you've achieved that concept and have to engineer it to be better and more performant.
 
+== Pinging with UDP
+
+This section is just a quick sidetrack to test out UDP sockets.
+The program is a simple echo but using UDP sockets.
+The server (code in @app:ping-server) listens for any pings to it.
+The client (code in @app:ping-client) pings the server with a message.
+When the server receives the ping, it just echoes what it received from the socket.
+
+#figure(
+  caption: "Ping server output",
+  image("ping-server.png")
+)<fig:ping-server>
+
+#figure(
+  caption: "Ping client output",
+  image("ping-client.png")
+)<fig:ping-client>
+
+I only implemented UDP on a ping echo program, whereas there are plenty more applications for it.
+One such is in game networking, that is, playing multiplayer games over the network.
+There are a lot of projects on Github showcasing the use of UDP to allow multiplayer gameplay.
+#link("https://github.com/OliverKillane/Multiplayer-Game")[This one] is a simple multiplayer game of squares that can be moved around by players.
+#link("https://github.com/akapkotel/top-down-multiplayer-shooter")[This one] is another simple multiplayer game of a top-down tank shooter game.
+
+#heading(numbering: none)[Conclusion]
+
+Socket programming is a field, wide and open for learning.
+Studying or at the least being able to write programs implementing sockets would be the final nail in the coffin for studying networking.
+This would be an innovative and progressive step in networking studies.
+With that, the author highly suggests the teaching of socket programming to students for a change of scenery.
+In our current computer science curriculum, socket programming would be a niche direction and expand the arsenal of the students as programmers.
+
 // APPENDIX ----------------------------------------------
 
 #pagebreak()
@@ -454,4 +493,21 @@ Whereas writing in lower levels is suggested when you've achieved that concept a
     caption: "Chat Client",
     sourcefile(file: filename, read(path))
   )<app:chat-client>
+]
+
+#[
+  #let filename = "server.py"
+  #let path = "../ping/" + filename
+  #figure(
+    caption: "Chat Server",
+    sourcefile(file: filename, read(path))
+  )<app:ping-server>
+]
+#[
+  #let filename = "client.py"
+  #let path = "../ping/" + filename
+  #figure(
+    caption: "Chat Client",
+    sourcefile(file: filename, read(path))
+  )<app:ping-client>
 ]
