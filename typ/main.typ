@@ -447,11 +447,17 @@ There are a lot of projects on Github showcasing the use of UDP to allow multipl
 
 #heading(numbering: none)[Conclusion]
 
+Socket programming shows you the basics of how network devices and programs talk to each other over the network.
+Development of socket programs would prove useful to new programmers as it shows you the low-level of how network connections work.
+
 Socket programming is a field, wide and open for learning.
 Studying or at the least being able to write programs implementing sockets would be the final nail in the coffin for studying networking.
 This would be an innovative and progressive step in networking studies.
 With that, the author highly suggests the teaching of socket programming to students for a change of scenery.
 In our current computer science curriculum, socket programming would be a niche direction and expand the arsenal of the students as programmers.
+
+#heading(numbering: none)[Afterwords]
+All of the code written for this journal by the author can be found on GitHub in #link("https://github.com/29-29/socket-prog-journal")[this repository] (https://github.com/29-29/socket-prog-journal).
 
 // APPENDIX ----------------------------------------------
 
